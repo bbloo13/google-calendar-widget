@@ -207,3 +207,10 @@ npm start
 ## 다른 나라 공휴일 캘린더로 바꾸기
 
 기본값은 대한민국 공휴일(`ko.south_korea#holiday@group.v.calendar.google.com`)입니다. `src/calendarService.js`의 `HOLIDAY_CALENDAR_ID` 상수를 원하는 공개 캘린더 ID로 바꾸면 됩니다.
+
+## 새 버전 알림
+
+- 켤 때(20초 뒤)와 켜 둔 동안 3시간마다 GitHub에 새 커밋이 있는지 `git fetch` 로 확인합니다. 있으면 위젯 옆에 이 위젯 색의 작은 팝업이 뜹니다.
+- [업데이트]를 누를 때만 `git pull --ff-only` 로 받고 다시 켭니다(package.json 이 바뀌었으면 `npm install` 도). [나중에]를 누른 버전은 다시 띄우지 않고, 더 새 버전이 올라오면 다시 뜹니다.
+- 이 PC에 커밋하지 않은 변경이나 올리지 않은 커밋이 있으면 받지 않고 이유만 알려 줍니다. 인터넷이 없으면 조용히 넘어갑니다.
+- 코드: `src/updateCheck.js` (다른 위젯들과 같은 파일)

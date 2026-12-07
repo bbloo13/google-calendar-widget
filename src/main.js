@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, screen, shell, Tray, Menu, nativeImage, crashReporter } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { setupUpdateCheck } = require('./updateCheck');
 const https = require('https');
 const { fetchAgenda, createEvent, updateEvent, deleteEvent } = require('./calendarService');
 const {
@@ -903,6 +904,7 @@ app.whenReady().then(() => {
   createWindow();
   createTray();
   startAutoRefresh();
+  setupUpdateCheck({ getWindow: () => mainWindow, appName: '캘린더', log: logEvent });
   startMailAutoCheck();
 
   // Quietly warm the notes backend (root-folder lookup + an authorized
